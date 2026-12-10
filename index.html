@@ -291,7 +291,7 @@ for(const [e,l] of [["outfit","Outfit vote"],["tray","Tray race"],["relay","Rela
 h+=`<tr><td>Tray: drink left (−2)</td>${[0,1,2,3].map(t=>`<td>${chk(COLS[t]+11,"")}</td>`).join("")}</tr></tbody></table></div>${chk("B14","Night over: drinks are final")}</div>`;
 TEAMS.forEach((ps,t)=>{
 h+=`<div class="kc"><h3>Team ${t+1} players</h3><div class="pr h"><span></span><span>Drinks</span><span>Mins late</span><span>Throw-ups</span></div>`;
-D.players.forEach((p,i)=>{if(p.t!==t)return;const r=51+i;h+=`<div class="pr"><div><div>${esc(p.p)}</div><label class="girl"><input type="checkbox" data-c="C${r}" data-yn${String(V("C"+r)).toUpperCase()==="Y"?" checked":""}>girl</label></div>${stepper("D"+r,p.p+" drinks")}${numIn("E"+r,p.p+" minutes late")}${stepper("F"+r,p.p+" throw-ups")}</div>`});
+D.players.forEach((p,i)=>{if(p.t!==t)return;const r=51+i;h+=`<div class="pr"><div>${esc(p.p)}</div>${stepper("D"+r,p.p+" drinks")}${numIn("E"+r,p.p+" minutes late")}${stepper("F"+r,p.p+" throw-ups")}</div>`});
 h+=`</div>`});
 for(let ho=1;ho<=4;ho++){
 const pm=V("I"+(28+ho)),pw=V("J"+(28+ho));
