@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Holiday Team Bar Crawl</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: rowdy holiday party, but a scoreboard you can trust at 1am
+   IDEA: a pub chalk-and-tinsel scoreboard hung over the bar
+   PICTURE: the standings board itself, big point totals with string lights across the top
+   COLOUR and TYPE: pine green field, cranberry red, cream, a little gold; Mountains of Christmas title, Bebas numerals, Inter
+   LAYOUT: one phone column, max 760px */
+:root{color-scheme:dark;--bg:#0E2E22;--card:#143D2D;--card2:#184833;--ink:#FFF6E6;--mute:#C9D8CC;--line:#2A5A44;--red:#D8343B;--gold:#F2C14E}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 64px;position:relative;z-index:1}
+header{background:var(--red);padding:0 0 26px;position:relative;overflow:hidden}
+.lights{display:block;width:100%;height:46px}
+header .in{max-width:760px;margin:0 auto;padding:6px max(4vw,14px) 0;position:relative;z-index:1}
+.logos{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.logos img{width:64px;height:64px;border-radius:50%;border:3px solid #FFF6E6;object-fit:cover}.logos span{font-family:'Mountains of Christmas',serif;font-weight:700;font-size:36px;color:var(--gold)}
+.kick{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;color:#FFE3B0}
+h1{font-family:'Mountains of Christmas',serif;font-weight:700;font-size:clamp(40px,10vw,58px);line-height:1.02;margin:0 0 8px;text-wrap:balance}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.status{font-size:14px;color:#FFE3B0;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:#7CF2A0;flex:none}
+.enter{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--gold);color:#3A1F00;font-weight:800;text-decoration:none}
+.enter:focus-visible{outline:3px solid #fff;outline-offset:2px}
+h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:34px;letter-spacing:1px;margin:30px 0 10px;line-height:1;color:var(--gold)}
+.board{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.lr{display:grid;grid-template-columns:54px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.lr:first-child{border-top:0}
+.lr.first{background:var(--card2)}
+.pl{font-family:'Bebas Neue',sans-serif;font-size:34px;line-height:1;color:var(--mute)}
+.lr.first .pl{color:var(--gold)}
+.tn{font-weight:800;font-size:19px}.tp{font-size:13px;color:var(--mute)}
+.big{text-align:right}.big b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:46px;line-height:.9}
+.big span{font-size:13px;color:var(--mute);white-space:nowrap}
+.pill{display:inline-block;margin-left:8px;padding:2px 8px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:800;vertical-align:middle}
+.oddsrow{display:grid;grid-template-columns:minmax(0,1fr) 70px 90px 70px;align-items:center;gap:8px;padding:12px 16px;border-top:1px solid var(--line)}
+.oddsrow:first-child{border-top:0}
+.oddsrow .am{font-family:'Bebas Neue',sans-serif;font-size:32px;text-align:right}
+.oddsrow .pct,.oddsrow .fr{text-align:right;color:var(--mute);font-size:15px}
+.bar{height:6px;background:#0B2419;border-radius:3px;margin-top:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:10px 10px;border-top:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{border-top:0;color:var(--gold);font-weight:600;font-size:13px}
+tr.tot td{font-weight:800;background:var(--card2)}
+td.neg{color:#FF8A8F;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:var(--card);font-size:14px}
+.chip.done{background:var(--gold);color:#3A1F00;border-color:var(--gold);font-weight:700}
+.chip.live{border-color:var(--red);color:#FFD0D2}
+.drk{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;padding:9px 16px;border-top:1px solid var(--line);align-items:center}
+.drk:first-child{border-top:0}.drk .n{color:var(--mute)}.drk b{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px}
+.sched{list-style:none;margin:0;padding:0}
+.sched li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sched li:first-child{border-top:0}
+.sched time{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);line-height:1.1}
+.sched b{display:block}.sched span{font-size:14px;color:var(--mute)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;margin:0 calc(-1*max(4vw,14px));padding-inline:max(4vw,14px);border-bottom:1px solid var(--line)}
+.nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line)}
+.nav a:focus-visible{outline:2px solid var(--gold)}
+section{scroll-margin-top:70px}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.team{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.team .orn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;color:#0E2E22;font-family:'Bebas Neue',sans-serif;font-size:26px;margin-right:10px;vertical-align:middle}
+.team h3{display:inline;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:30px;vertical-align:middle}
+.team p{margin:10px 0 0;color:var(--mute)}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;margin-top:10px}
+summary{cursor:pointer;padding:14px 16px;font-weight:700;min-height:44px;list-style-position:inside}
+summary span{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:22px;font-weight:400;margin-right:8px}
+details ul{margin:0;padding:0 18px 14px 34px}details li{margin:6px 0;color:var(--mute)}details li b{color:var(--ink)}
+.note{font-size:13px;color:var(--mute);margin-top:22px}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.35;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+@media(prefers-reduced-motion:reduce){.snow{display:none}}
+@media(max-width:520px){.oddsrow{grid-template-columns:minmax(0,1fr) 56px 80px}.oddsrow .fr{display:none}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow" aria-hidden="true"></div>
+<header>
+<svg class="lights" viewBox="0 0 760 46" preserveAspectRatio="none" aria-hidden="true"><path d="M0 8 Q 95 40 190 8 T 380 8 T 570 8 T 760 8" fill="none" stroke="#1B3B2C" stroke-width="2"/><g id="bulbs"></g></svg>
+<div class="in">
+<div class="logos"><img src="logos/valero.png" alt="FC Valero crest"><span aria-hidden="true">×</span><img src="logos/bib.png" alt="Booling in the Beyoo"></div>
+<div class="kick">FC Valero × Booling in the Beyoo</div>
+<h1>Holiday Team Bar Crawl</h1>
+<div class="row">
+<a class="enter" href="https://docs.google.com/spreadsheets/d/1Q-_d1TI9fLD5InBxnqdAGR0lsyMWa-zMcDBco9skB6E/edit?usp=drivesdk">Enter scores</a>
+<div class="status"><span class="dot"></span><span id="st"></span></div>
+</div>
+</div>
+</header>
+<main class="wrap">
+<nav class="nav scroll" aria-label="Sections"><a href="#standings">Standings</a><a href="#odds-sec">Odds</a><a href="#teams">Teams</a><a href="#route">Route</a><a href="#rules">Rules</a><a href="#breakdown">Points</a></nav>
+<section id="standings"><h2>Standings</h2>
+<div class="board" id="board"></div>
+</section><section id="odds-sec"><h2>Live odds</h2>
+<div class="board" id="odds"></div>
+<p class="note" style="margin-top:8px">Fair line, no vig. Everyone starts at +300 and the odds move with every result. Bragging rights only.</p>
+</section><section><h2>Events</h2>
+<div class="chips" id="chips"></div>
+</section><section id="breakdown"><h2>Points breakdown</h2>
+<div class="scroll"><table id="bd"></table></div>
+</section><section><h2>Beer Buddy leaders</h2>
+<div class="board" id="drinks"></div>
+</section><section id="teams"><h2>The teams</h2>
+<div class="teams">
+<div class="team"><span class="orn" style="background:#F2C14E">1</span><h3>Team 1</h3><p>Buck · Sam · Grier · Ella · Seb · Mike</p></div>
+<div class="team"><span class="orn" style="background:#7CF2A0">2</span><h3>Team 2</h3><p>Jon · Riley · Cassidy · Carter · Prevo</p></div>
+<div class="team"><span class="orn" style="background:#FFFFFF">3</span><h3>Team 3</h3><p>Siegel · Sofia · Jane · Kutch · Tate</p></div>
+<div class="team"><span class="orn" style="background:#5AB0FF">4</span><h3>Team 4</h3><p>Reilly · Mash · Daphne · Pierce · Tommy</p></div>
+</div>
+</section><section id="route"><h2>The route · Thursday</h2>
+<ul class="sched">
+<li><time>8:30 PM</time><div><b>George Payne</b><span>Blackout tray race · Bar golf (4 holes). Out by 9:30.</span></div></li>
+<li><time>9:45 PM</time><div><b>Stop 2 (TBD)</b><span>Relay drink race</span></div></li>
+<li><time>10:30 PM</time><div><b>Belushi's</b><span>Pong tournament: 1 boy + 1 girl per team</span></div></li>
+<li><time>11:45 PM</time><div><b>D9</b><span>No game. Drinks still count.</span></div></li>
+<li><time>Late</time><div><b>Sutton</b><span>If you make it.</span></div></li>
+</ul>
+</section><section id="rules"><h2>Official rules</h2>
+<details open><summary><span>All night</span>Overall rules</summary><ul>
+<li><b>Outfit vote:</b> first points come from the vote on the BIB × FC Valero collab post. Each team gets a slide; the cover is the group photo. 1st +3, 2nd +2, 3rd +1.</li>
+<li><b>Drink tally:</b> every drink outside a challenge goes on Beer Buddy with a photo of the EMPTY drink. Beer Buddy proof, snooze you lose. Most drinks: 1st +3, 2nd +2, 3rd +1.</li>
+<li><b>Team 1</b> has one extra girl, so it drops its lowest girl's drink count.</li>
+<li><b>Lateness:</b> −1 for every 5 minutes each person is late. Two teammates 10 minutes late = −4.</li>
+<li><b>Throwing up:</b> −2 per offense.</li>
+</ul></details>
+<details><summary><span>8:30 PM</span>George Payne</summary><ul>
+<li><b>Blackout tray race:</b> 1st +3, 2nd +2, 3rd +1. Any drink left when your team says it's done: −2.</li>
+<li><b>Bar golf:</b> 4 holes, a different player on each hole (nobody plays two). Par = no change, birdie +1, bogey −1.</li>
+<li><b>Hole 1:</b> 2 players, beer. Men's par 2, women's par 4. Team 1 sends 3 and takes the average.</li>
+<li><b>Hole 2:</b> 1 player, Fireball shot. Par 1 for everyone.</li>
+<li><b>Hole 3:</b> 1 player, cocktail (TBD, suggestions welcome).</li>
+<li><b>Hole 4:</b> 1 player, Jäger bomb. Men's par 1, women's par 2.</li>
+<li>Leave George Payne by 9:30 PM.</li>
+</ul></details>
+<details><summary><span>9:45 PM</span>Stop 2 (TBD)</summary><ul>
+<li><b>Relay drink race:</b> every team orders the same cocktail. One person starts; the next can't start until the one before finishes. Flip cup, no flipping. 1st +3, 2nd +2, 3rd +1.</li>
+<li>Somewhere between George Payne and Belushi's so nobody wastes time getting there.</li>
+</ul></details>
+<details><summary><span>10:30 PM</span>Belushi's</summary><ul>
+<li><b>Pong tournament:</b> 1 boy and 1 girl per team.</li>
+<li><b>Round 1:</b> Team 1 vs Team 3, Team 2 vs Team 4. Winners play for 1st, losers play for 3rd.</li>
+<li>1st +3, 2nd +2, 3rd +1.</li>
+</ul></details>
+<details><summary><span>11:45 PM</span>D9, then Sutton</summary><ul>
+<li>No game, but drinks still count on Beer Buddy.</li>
+<li>Sutton if you make it.</li>
+</ul></details>
+<p class="note">Places pay +3 / +2 / +1. Late: −1 per 5 min per person. Throwing up: −2. Tray race drink left: −2. Bar golf: birdie +1, bogey −1. Team 1 drops its lowest girl's drink count. Scores come from the shared scoresheet and refresh here every minute.</p>
+</section>
+</main>
+<script>
+{
+const BAKED=/*BAKED*/{"at":"","P":"","PAR":"","G1":"","G2":"","T1":"","T2":"","T3":"","T4":""}/*END*/;
+const TEAMS=[["Buck","Sam","Grier","Ella","Seb","Mike"],["Jon","Riley","Cassidy","Carter","Prevo"],["Siegel","Sofia","Jane","Kutch","Tate"],["Reilly","Mash","Daphne","Pierce","Tommy"]];
+const G1T=[0,0,0,1,1,2,2,3,3],G2H=[];for(const h of [2,3,4])for(let t=0;t<4;t++)G2H.push([h,t]);
+const $=id=>document.getElementById(id);
+const num=v=>{if(v==null)return null;v=String(v).trim();if(v==="")return null;const n=Number(v);return isNaN(n)?null:n};
+const PTS=[3,2,1,0];
+function parse(){
+const P=(BAKED.P||"").split(",");while(P.length<21)P.push("");
+const pl=k=>[0,1,2,3].map(t=>{const n=num(P[k*4+t]);return n>=1&&n<=4?Math.round(n):null});
+const ev={outfit:pl(0),tray:pl(1),relay:pl(3),pong:pl(4)};
+const trayLeft=[0,1,2,3].map(t=>String(P[8+t]||"").trim().toUpperCase()==="Y");
+const night=String(P[20]||"").trim().toUpperCase()==="Y";
+const pr=(BAKED.PAR||"").split(",").map(num);const par={};for(let h=1;h<=4;h++)par[h]=[pr[(h-1)*2]??null,pr[(h-1)*2+1]??null];
+const golf=[];
+(BAKED.G1||"").split(";").forEach((s,i)=>{const [g,v]=s.split(".");golf.push({h:1,t:G1T[i],g:(g||"").trim().toUpperCase(),s:num(v)})});
+(BAKED.G2||"").split(";").forEach((s,i)=>{if(!G2H[i])return;const [g,v]=s.split(".");golf.push({h:G2H[i][0],t:G2H[i][1],g:(g||"").trim().toUpperCase(),s:num(v)})});
+const players=[];TEAMS.forEach((ps,t)=>{const rows=(BAKED["T"+(t+1)]||"").split(";");ps.forEach((p,i)=>{const f=(rows[i]||"").split(".");players.push({t,p,girl:String(f[0]||"").trim().toUpperCase()==="Y",d:num(f[1])??0,late:num(f[2])??0,puke:num(f[3])??0})})});
+return{ev,trayLeft,night,par,golf,players};
+}
+function golfPts(D){
+const res=[0,1,2,3].map(()=>({}));
+for(const r of D.golf){if(r.s==null||!r.g)continue;const pp=D.par[r.h][r.g==="F"?1:0];if(pp==null)continue;(res[r.t][r.h]=res[r.t][r.h]||[]).push(Math.sign(pp-r.s))}
+return res.map(o=>{const out={};for(const h in o)out[h]=o[h].reduce((a,b)=>a+b,0)/o[h].length;return out});
+}
+function drinksAdj(D){return[0,1,2,3].map(t=>{const ps=D.players.filter(x=>x.t===t);let s=ps.reduce((a,x)=>a+x.d,0);if(t===0){const g=ps.filter(x=>x.girl&&x.d!=null).map(x=>x.d);if(g.length)s-=Math.min(...g)}return s})}
+function rankPts(vals){return vals.map(v=>{if(!v)return 0;const r=1+vals.filter(x=>x>v).length;return PTS[r-1]??0})}
+function compute(D){
+const gp=golfPts(D),adj=drinksAdj(D),dp=rankPts(adj);
+const pp=a=>a.map(p=>p?PTS[p-1]:0);
+const rows={"Outfit vote":pp(D.ev.outfit),"Drink tally":dp,"Tray race":pp(D.ev.tray).map((v,t)=>v-(D.trayLeft[t]?2:0)),"Bar golf":gp.map(o=>Object.values(o).reduce((a,b)=>a+b,0)),"Relay race":pp(D.ev.relay),"Pong":pp(D.ev.pong),"Lateness":[0,1,2,3].map(t=>-D.players.filter(x=>x.t===t).reduce((a,x)=>a+Math.floor(x.late/5),0)),"Throwing up":[0,1,2,3].map(t=>-2*D.players.filter(x=>x.t===t).reduce((a,x)=>a+x.puke,0))};
+const total=[0,1,2,3].map(t=>Object.values(rows).reduce((a,r)=>a+r[t],0));
+return{rows,total,gp,adj};
+}
+function rng(s){return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function pickOrder(w,R){const left=[0,1,2,3],order=[];while(left.length){const tot=left.reduce((a,i)=>a+w[i],0);let x=R()*tot,k=0;for(;k<left.length-1;k++){x-=w[left[k]];if(x<=0)break}order.push(left.splice(k,1)[0])}return order}
+const done=a=>a.every(v=>v!=null);
+function odds(D,C){
+const evs=["outfit","tray","relay","pong"];
+const golfDone=t=>[1,2,3,4].every(h=>C.gp[t][h]!=null);
+const allDone=evs.every(e=>done(D.ev[e]))&&[0,1,2,3].every(golfDone)&&D.night;
+const blank=evs.every(e=>D.ev[e].every(v=>v==null))&&C.gp.every(o=>!Object.keys(o).length)&&C.adj.every(v=>!v)&&!D.trayLeft.some(Boolean);
+if(blank)return[0,1,2,3].map(()=>({p:.25,settled:false}));
+if(allDone){const m=Math.max(...C.total),w=C.total.filter(v=>v===m).length;return C.total.map(v=>({p:v===m?1/w:0,settled:true}))}
+const base=[0,1,2,3].map(t=>C.rows["Lateness"][t]+C.rows["Throwing up"][t]);
+const R=rng(20261207),N=4000,win=[0,0,0,0];
+const fw=C.total.map(v=>Math.exp(0.12*v));
+const draw=()=>{const x=R();return x<0.35?-1:x<0.7?0:1};
+for(let i=0;i<N;i++){
+const tot=base.slice();
+for(const e of evs){if(done(D.ev[e])){D.ev[e].forEach((p,t)=>tot[t]+=PTS[p-1])}else{pickOrder(fw,R).forEach((t,k)=>tot[t]+=PTS[k])}}
+[0,1,2,3].forEach(t=>{if(D.trayLeft[t])tot[t]-=2;else if(!done(D.ev.tray)&&R()<0.1)tot[t]-=2});
+for(let t=0;t<4;t++)for(let h=1;h<=4;h++){const g=C.gp[t][h];tot[t]+=g!=null?g:(h===1?(draw()+draw())/2:draw())}
+if(D.night)C.rows["Drink tally"].forEach((v,t)=>tot[t]+=v);else pickOrder(C.adj.map(a=>Math.pow(a+2,1.5)),R).forEach((t,k)=>tot[t]+=PTS[k]);
+const m=Math.max(...tot),w=tot.filter(v=>Math.abs(v-m)<1e-9).length;tot.forEach((v,t)=>{if(Math.abs(v-m)<1e-9)win[t]+=1/w});
+}
+return win.map(v=>({p:v/N,settled:false}));
+}
+const LAD=[[1,10],[1,8],[1,6],[1,5],[2,9],[1,4],[2,7],[1,3],[4,11],[2,5],[4,9],[1,2],[8,15],[4,7],[8,13],[4,6],[8,11],[4,5],[5,6],[10,11],[1,1],[11,10],[6,5],[5,4],[11,8],[6,4],[13,8],[7,4],[15,8],[2,1],[9,4],[5,2],[11,4],[3,1],[10,3],[7,2],[4,1],[9,2],[5,1],[11,2],[6,1],[13,2],[7,1],[15,2],[8,1],[9,1],[10,1],[12,1],[14,1],[16,1],[20,1],[25,1],[33,1],[50,1],[66,1],[100,1]];
+function frac(p){const d=1/p-1;let b=LAD[0];for(const f of LAD)if(Math.abs(Math.log(f[0]/f[1])-Math.log(d))<Math.abs(Math.log(b[0]/b[1])-Math.log(d)))b=f;return b[0]===b[1]?"Evens":b[0]+"/"+b[1]}
+function amer(p){const a=p>=.5?-p/(1-p)*100:(1-p)/p*100;const r=Math.round(a/5)*5;return r>0?"+"+r:String(r)}
+const fmt=v=>{const r=Math.round(v*100)/100;return(r>0?"+":r<0?"−":"")+Math.abs(r)};
+const ord=n=>n+(n===1?"st":n===2?"nd":n===3?"rd":"th");
+function render(){
+const D=parse(),C=compute(D),O=odds(D,C);
+const order=[0,1,2,3].sort((a,b)=>C.total[b]-C.total[a]||a-b);
+const any=C.total.some(v=>v!==0);
+$("board").innerHTML=order.map(t=>{const place=1+C.total.filter(v=>v>C.total[t]).length;return `<div class="lr${place===1&&any?" first":""}"><div class="pl">${any?ord(place):"—"}</div><div><div class="tn">Team ${t+1}${O[t].settled&&O[t].p>0?'<span class="pill">CHAMPS</span>':""}</div><div class="tp">${TEAMS[t].join(" · ")}</div></div><div class="big"><b>${Math.round(C.total[t]*100)/100}</b><span>points</span></div></div>`}).join("");
+const oo=[0,1,2,3].sort((a,b)=>O[b].p-O[a].p||a-b);
+$("odds").innerHTML=oo.map(t=>{const o=O[t];if(o.settled)return `<div class="oddsrow"><div><div class="tn">Team ${t+1}</div></div><div class="pct"></div><div class="am">${o.p>0?"WON":"LOST"}</div><div class="fr"></div></div>`;const p=Math.min(.995,Math.max(.005,o.p));return `<div class="oddsrow"><div><div class="tn">Team ${t+1}</div><div class="bar"><i style="width:${Math.round(p*100)}%"></i></div></div><div class="pct">${Math.round(p*100)}%</div><div class="am">${amer(p)}</div><div class="fr">${frac(p)}</div></div>`}).join("");
+const holesDone=[1,2,3,4].filter(h=>[0,1,2,3].every(t=>C.gp[t][h]!=null)).length;
+const chips=[["Outfit vote",done(D.ev.outfit)],["Tray race",done(D.ev.tray)],[`Bar golf ${holesDone}/4`,holesDone===4],["Relay race",done(D.ev.relay)],["Pong",done(D.ev.pong)],[D.night?"Drinks final":"Drink tally live",D.night]];
+$("chips").innerHTML=chips.map(([l,d])=>`<span class="chip ${d?"done":l.startsWith("Drink tally")?"live":""}">${d?"✓ ":""}${l}</span>`).join("");
+$("bd").innerHTML=`<thead><tr><th>Event</th>${[1,2,3,4].map(t=>`<th>Team ${t}</th>`).join("")}</tr></thead><tbody>`+Object.entries(C.rows).map(([k,r])=>`<tr><td>${k}</td>${r.map(v=>`<td class="${v<0?"neg":""}">${v?fmt(v):"0"}</td>`).join("")}</tr>`).join("")+`<tr><td>Drinks counted</td>${C.adj.map(v=>`<td>${v}</td>`).join("")}</tr><tr class="tot"><td>Total</td>${C.total.map(v=>`<td>${Math.round(v*100)/100}</td>`).join("")}</tr></tbody>`;
+const top=D.players.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,8);
+$("drinks").innerHTML=top.length?top.map((x,i)=>`<div class="drk"><span class="n">${i+1}</span><span>${x.p} <span class="tp">· Team ${x.t+1}</span></span><b>${x.d}</b></div>`).join(""):`<div class="drk"><span></span><span class="tp">No drinks logged yet. Beer Buddy proof or it didn't happen.</span><span></span></div>`;
+$("st").textContent=BAKED.at?`Updated ${BAKED.at} · refreshes every minute`:"Kicks off Thursday 10 Dec, 8:30 PM at George Payne";
+}
+const b=$("bulbs");const cols=["#F2C14E","#7CF2A0","#FFFFFF","#5AB0FF","#FF8A8F"];let s="";for(let i=0;i<20;i++){const x=20+i*38;const y=8+Math.abs(Math.sin((x/190)*Math.PI))*20;s+=`<ellipse cx="${x}" cy="${y+8}" rx="6" ry="9" fill="${cols[i%5]}"/>`}b.innerHTML=s;
+const sn=$("snow");let f="";for(let i=0;i<28;i++){f+=`<i style="left:${(i*37)%100}%;animation-duration:${9+(i%7)*2}s;animation-delay:-${(i*1.7)%14}s;transform:scale(${.6+(i%4)*.25})"></i>`}sn.innerHTML=f;
+render();
+// Live: read the Sync tab straight from the shared Sheet. BAKED stays as the fallback if the fetch fails.
+const SHEET="https://docs.google.com/spreadsheets/d/1Q-_d1TI9fLD5InBxnqdAGR0lsyMWa-zMcDBco9skB6E/gviz/tq?tqx=out:csv&sheet=Sync";
+const KEYS=["P","PAR","G1","G2","T1","T2","T3","T4"];
+const hasData=d=>/[^,\s]/.test(d.P||"")||/\d/.test((d.G1||"")+(d.G2||""))||[1,2,3,4].some(t=>(d["T"+t]||"").split(";").some(r=>/\d/.test(r.split(".").slice(1).join(""))));
+const paris=()=>new Date().toLocaleTimeString("en-GB",{timeZone:"Europe/Paris",hour:"2-digit",minute:"2-digit"});
+async function pull(){
+try{
+const r=await fetch(SHEET+"&_="+Date.now(),{cache:"no-store"});if(!r.ok)return;
+const d={};for(const line of(await r.text()).split(/\r?\n/)){const m=line.match(/^"([^"]*)","((?:[^"]|"")*)"/);if(m&&KEYS.includes(m[1]))d[m[1]]=m[2].replace(/""/g,'"')}
+if(!KEYS.every(k=>k in d))return;
+Object.assign(BAKED,d,{at:hasData(d)?paris():""});render();
+}catch(e){}
+}
+if(typeof window!=="undefined"&&typeof fetch==="function"){pull();setInterval(pull,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+}
+</script>
+</body>
+</html>
