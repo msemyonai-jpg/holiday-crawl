@@ -79,6 +79,25 @@ details ul{margin:0;padding:0 18px 14px 34px}details li{margin:6px 0;color:var(-
 .snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.35;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh)}}
 @media(prefers-reduced-motion:reduce){.snow{display:none}}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 14px 10px;margin-bottom:12px}
+.kc h3{margin:0 0 8px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;line-height:1.1;color:var(--gold)}
+.kc h3 small{font-family:Inter,sans-serif;font-size:13px;color:var(--mute);margin-left:6px}
+.kc select,.kc input[type=number],.kc input[type=password]{background:#0B2419;color:var(--ink);border:1px solid var(--line);border-radius:10px;min-height:40px;padding:0 8px;font:inherit;width:100%}
+.kc select:focus-visible,.kc input:focus-visible,.kbtn:focus-visible,.step button:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+table.kt{background:none;font-size:14px}.kt th,.kt td{padding:6px 3px;text-align:center;border-top:1px solid var(--line)}.kt th:first-child,.kt td:first-child{text-align:left;white-space:normal}.kt thead th{border-top:0}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 120px 64px 104px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.pr.h{border-top:0;font-size:12px;color:var(--mute);padding-top:0}.pr.h span:not(:first-child){text-align:center}
+.step{display:flex;align-items:center;gap:4px;justify-content:center}.step b{min-width:24px;text-align:center;font-family:'Bebas Neue',sans-serif;font-size:26px;font-weight:400}
+.step button,.kbtn{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card2);color:var(--ink);font:inherit;font-weight:800;font-size:18px;cursor:pointer}
+.kbtn{padding:0 16px;font-size:15px;background:var(--gold);color:#3A1F00;border-color:var(--gold)}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) 76px 76px 64px;gap:8px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
+.gr .res{font-size:13px;text-align:right;color:var(--mute)}.gr .res.up{color:#7CF2A0}.gr .res.dn{color:#FF8A8F}
+.chk{display:inline-flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}.chk input{width:22px;height:22px;accent-color:var(--gold)}
+.girl{display:flex;align-items:center;gap:4px;font-size:12px;color:var(--mute);cursor:pointer}.girl input{width:16px;height:16px;accent-color:var(--gold)}
+.unlock{display:flex;gap:8px;max-width:320px}
+#kmsg{min-height:22px;font-size:14px;color:#7CF2A0;margin:0 0 8px}#kmsg.bad{color:#FF8A8F}
+.klock{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
+@media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 112px 56px 100px;gap:6px}}
 @media(max-width:520px){.oddsrow{grid-template-columns:minmax(0,1fr) 56px 80px}.oddsrow .fr{display:none}}
 </style>
 </head>
@@ -91,13 +110,13 @@ details ul{margin:0;padding:0 18px 14px 34px}details li{margin:6px 0;color:var(-
 <div class="kick">FC Valero × Booling in the Beyoo</div>
 <h1>Holiday Team Bar Crawl</h1>
 <div class="row">
-<a class="enter" href="https://docs.google.com/spreadsheets/d/1Q-_d1TI9fLD5InBxnqdAGR0lsyMWa-zMcDBco9skB6E/edit?usp=drivesdk">Enter scores</a>
+<a class="enter" href="#keeper-sec">Enter scores</a>
 <div class="status"><span class="dot"></span><span id="st"></span></div>
 </div>
 </div>
 </header>
 <main class="wrap">
-<nav class="nav scroll" aria-label="Sections"><a href="#standings">Standings</a><a href="#odds-sec">Odds</a><a href="#teams">Teams</a><a href="#route">Route</a><a href="#rules">Rules</a><a href="#breakdown">Points</a></nav>
+<nav class="nav scroll" aria-label="Sections"><a href="#standings">Standings</a><a href="#odds-sec">Odds</a><a href="#teams">Teams</a><a href="#route">Route</a><a href="#rules">Rules</a><a href="#breakdown">Points</a><a href="#keeper-sec">Enter scores</a></nav>
 <section id="standings"><h2>Standings</h2>
 <div class="board" id="board"></div>
 </section><section id="odds-sec"><h2>Live odds</h2>
@@ -109,6 +128,10 @@ details ul{margin:0;padding:0 18px 14px 34px}details li{margin:6px 0;color:var(-
 <div class="scroll"><table id="bd"></table></div>
 </section><section><h2>Beer Buddy leaders</h2>
 <div class="board" id="drinks"></div>
+</section><section id="keeper-sec"><h2>Enter scores</h2>
+<p id="kmsg" role="status" aria-live="polite"></p>
+<div id="keeper"></div>
+<p class="note" style="margin-top:4px">Everything saves straight to the <a href="https://docs.google.com/spreadsheets/d/1Q-_d1TI9fLD5InBxnqdAGR0lsyMWa-zMcDBco9skB6E/edit?usp=drivesdk" style="color:var(--gold)">shared scoresheet</a>, which still works as a backup.</p>
 </section><section id="teams"><h2>The teams</h2>
 <div class="teams">
 <div class="team"><span class="orn" style="background:#F2C14E">1</span><h3>Team 1</h3><p>Buck · Sam · Grier · Ella · Seb · Mike</p></div>
@@ -234,7 +257,72 @@ $("chips").innerHTML=chips.map(([l,d])=>`<span class="chip ${d?"done":l.startsWi
 $("bd").innerHTML=`<thead><tr><th>Event</th>${[1,2,3,4].map(t=>`<th>Team ${t}</th>`).join("")}</tr></thead><tbody>`+Object.entries(C.rows).map(([k,r])=>`<tr><td>${k}</td>${r.map(v=>`<td class="${v<0?"neg":""}">${v?fmt(v):"0"}</td>`).join("")}</tr>`).join("")+`<tr><td>Drinks counted</td>${C.adj.map(v=>`<td>${v}</td>`).join("")}</tr><tr class="tot"><td>Total</td>${C.total.map(v=>`<td>${Math.round(v*100)/100}</td>`).join("")}</tr></tbody>`;
 const top=D.players.filter(x=>x.d>0).sort((a,b)=>b.d-a.d).slice(0,8);
 $("drinks").innerHTML=top.length?top.map((x,i)=>`<div class="drk"><span class="n">${i+1}</span><span>${x.p} <span class="tp">· Team ${x.t+1}</span></span><b>${x.d}</b></div>`).join(""):`<div class="drk"><span></span><span class="tp">No drinks logged yet. Beer Buddy proof or it didn't happen.</span><span></span></div>`;
+renderKeeper(D);
 $("st").textContent=BAKED.at?`Updated ${BAKED.at} · refreshes every minute`:"Kicks off Thursday 10 Dec, 8:30 PM at George Payne";
+}
+// ---- Score entry: writes Scorecard cells through a PIN-protected Google Apps Script ----
+const API="https://script.google.com/macros/s/AKfycbzdMC3GP9OuP-ak35nn1p2scE-c_GXpNn0umvjfnRsm5GTlEP1I3F372jqXphYBcn7L/exec";
+const EVROW={outfit:9,tray:10,relay:12,pong:13},COLS="BCDE",HOLE={1:"Beer",2:"Fireball shot",3:"Cocktail",4:"Jäger bomb"};
+const OV={};let lastD=null,SV={};
+const V=c=>{const o=OV[c];return o&&Date.now()-o.t<90000?o.v:SV[c]};
+const esc=s=>String(s??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[ch]);
+function sheetVals(D){
+const s={};
+for(const e in EVROW)for(let t=0;t<4;t++)s[COLS[t]+EVROW[e]]=D.ev[e][t]??"";
+for(let t=0;t<4;t++)s[COLS[t]+11]=D.trayLeft[t]?"Y":"";
+s.B14=D.night?"Y":"";
+D.golf.forEach((r,i)=>{s["D"+(29+i)]=r.g||"";s["E"+(29+i)]=r.s??""});
+for(let h=1;h<=4;h++){s["I"+(28+h)]=D.par[h][0]??"";s["J"+(28+h)]=D.par[h][1]??""}
+D.players.forEach((p,i)=>{const r=51+i;s["C"+r]=p.girl?"Y":"";s["D"+r]=p.d;s["E"+r]=p.late;s["F"+r]=p.puke});
+return s;
+}
+const opt=(c,list)=>`<select data-c="${c}" aria-label="${c}">${list.map(([v,l])=>`<option value="${v}"${String(V(c)??"")===String(v)?" selected":""}>${l}</option>`).join("")}</select>`;
+const PLACES=[["","—"],[1,"1st"],[2,"2nd"],[3,"3rd"],[4,"4th"]];
+const chk=(c,label)=>`<label class="chk"><input type="checkbox" data-c="${c}" data-yn${String(V(c)).toUpperCase()==="Y"?" checked":""}>${label}</label>`;
+const numIn=(c,label)=>`<input type="number" inputmode="numeric" min="0" max="999" data-c="${c}" value="${esc(V(c)===0?"":V(c))}" aria-label="${label}" placeholder="0">`;
+const stepper=(c,label)=>`<div class="step"><button type="button" data-c="${c}" data-add="-1" aria-label="${label} minus one">−</button><b>${Number(V(c))||0}</b><button type="button" data-c="${c}" data-add="1" aria-label="${label} plus one">+</button></div>`;
+function renderKeeper(D){
+const k=$("keeper");if(!k)return;lastD=D;SV=sheetVals(D);
+for(const c in OV)if(String(OV[c].v??"")===String(SV[c]??"")||Date.now()-OV[c].t>=90000)delete OV[c];
+const ae=typeof document.activeElement!=="undefined"?document.activeElement:null;
+if(ae&&k.contains&&k.contains(ae)&&ae.tagName==="INPUT"&&ae.type==="number")return;
+let h=`<div class="kc"><h3>Team events <small>place 1–4</small></h3><div class="scroll"><table class="kt"><thead><tr><th></th>${[1,2,3,4].map(t=>`<th>Team ${t}</th>`).join("")}</tr></thead><tbody>`;
+for(const [e,l] of [["outfit","Outfit vote"],["tray","Tray race"],["relay","Relay race"],["pong","Pong"]])h+=`<tr><td>${l}</td>${[0,1,2,3].map(t=>`<td>${opt(COLS[t]+EVROW[e],PLACES)}</td>`).join("")}</tr>`;
+h+=`<tr><td>Tray: drink left (−2)</td>${[0,1,2,3].map(t=>`<td>${chk(COLS[t]+11,"")}</td>`).join("")}</tr></tbody></table></div>${chk("B14","Night over: drinks are final")}</div>`;
+TEAMS.forEach((ps,t)=>{
+h+=`<div class="kc"><h3>Team ${t+1} players</h3><div class="pr h"><span></span><span>Drinks</span><span>Mins late</span><span>Throw-ups</span></div>`;
+D.players.forEach((p,i)=>{if(p.t!==t)return;const r=51+i;h+=`<div class="pr"><div><div>${esc(p.p)}</div><label class="girl"><input type="checkbox" data-c="C${r}" data-yn${String(V("C"+r)).toUpperCase()==="Y"?" checked":""}>girl</label></div>${stepper("D"+r,p.p+" drinks")}${numIn("E"+r,p.p+" minutes late")}${stepper("F"+r,p.p+" throw-ups")}</div>`});
+h+=`</div>`});
+for(let ho=1;ho<=4;ho++){
+const pm=V("I"+(28+ho)),pw=V("J"+(28+ho));
+h+=`<div class="kc"><h3>Golf hole ${ho} <small>${HOLE[ho]} · par ${pm===""||pm==null?"TBD":`M ${pm} / W ${pw}`}</small></h3>`;
+if(ho===3)h+=`<div class="gr"><span>Set par</span>${numIn("I31","Hole 3 men's par")}${numIn("J31","Hole 3 women's par")}<span class="res">M / W</span></div>`;
+h+=`<div class="gr" style="border-top:0;font-size:12px;color:var(--mute);padding-top:0"><span></span><span>M/F</span><span>Sips</span><span></span></div>`;
+let n=0,prev=-1;D.golf.forEach((g,i)=>{if(g.h!==ho)return;const r=29+i;n=g.t===prev?n+1:1;prev=g.t;
+const gv=String(V("D"+r)||"").toUpperCase(),sv=V("E"+r),par=gv==="F"?pw:pm;let res="",cls="";
+if(gv&&sv!==""&&sv!=null&&par!==""&&par!=null){const d=Math.sign(Number(par)-Number(sv));res=d>0?"Birdie +1":d<0?"Bogey −1":"Par 0";cls=d>0?"up":d<0?"dn":""}
+h+=`<div class="gr"><span>Team ${g.t+1}${ho===1?` · #${n}`:""}</span>${opt("D"+r,[["","—"],["M","M"],["F","F"]])}${numIn("E"+r,`Hole ${ho} team ${g.t+1} sips`)}<span class="res ${cls}">${res}</span></div>`});
+h+=`</div>`}
+k.innerHTML=h;
+}
+function kmsg(t,bad){const m=$("kmsg");if(!m)return;m.textContent=t;m.className=bad?"bad":""}
+async function send(ops){
+kmsg("Saving…");
+try{
+const r=await fetch(API,{method:"POST",body:JSON.stringify({ops})});const j=await r.json();
+if(!j.ok){kmsg("Didn't save: "+j.err,true);return false}
+const now=Date.now();for(const c in j.values)OV[c]={v:j.values[c],t:now};
+kmsg("Saved ✓");renderKeeper(lastD);setTimeout(pull,1500);setTimeout(pull,6000);return true;
+}catch(e){kmsg("No connection. Try again.",true);return false}
+}
+function initKeeper(){
+const k=$("keeper");
+k.addEventListener("change",e=>{const el=e.target,c=el.dataset&&el.dataset.c;if(!c)return;let v;
+if(el.type==="checkbox")v=el.checked?"Y":"";else if(el.tagName==="SELECT")v=el.value===""?"":isNaN(el.value)?el.value:Number(el.value);else v=el.value===""?"":Math.max(0,Math.round(Number(el.value)));
+OV[c]={v,t:Date.now()};el.blur&&el.tagName==="INPUT"&&el.type==="number"&&el.blur();send([{c,v}])});
+k.addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;
+const c=b.dataset.c,add=Number(b.dataset.add);if(!c||!add)return;const cur=Number(V(c))||0;if(cur+add<0)return;
+OV[c]={v:cur+add,t:Date.now()};renderKeeper(lastD);if(!await send([{c,add}])){delete OV[c];renderKeeper(lastD)}});
 }
 const b=$("bulbs");const cols=["#F2C14E","#7CF2A0","#FFFFFF","#5AB0FF","#FF8A8F"];let s="";for(let i=0;i<20;i++){const x=20+i*38;const y=8+Math.abs(Math.sin((x/190)*Math.PI))*20;s+=`<ellipse cx="${x}" cy="${y+8}" rx="6" ry="9" fill="${cols[i%5]}"/>`}b.innerHTML=s;
 const sn=$("snow");let f="";for(let i=0;i<28;i++){f+=`<i style="left:${(i*37)%100}%;animation-duration:${9+(i%7)*2}s;animation-delay:-${(i*1.7)%14}s;transform:scale(${.6+(i%4)*.25})"></i>`}sn.innerHTML=f;
@@ -252,7 +340,7 @@ if(!KEYS.every(k=>k in d))return;
 Object.assign(BAKED,d,{at:hasData(d)?paris():""});render();
 }catch(e){}
 }
-if(typeof window!=="undefined"&&typeof fetch==="function"){pull();setInterval(pull,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+if(typeof window!=="undefined"&&typeof fetch==="function"){initKeeper();pull();setInterval(pull,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
 }
 </script>
 </body>
