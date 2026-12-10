@@ -260,7 +260,7 @@ $("drinks").innerHTML=top.length?top.map((x,i)=>`<div class="drk"><span class="n
 renderKeeper(D);
 $("st").textContent=BAKED.at?`Updated ${BAKED.at} · refreshes every minute`:"Kicks off Thursday 10 Dec, 8:30 PM at George Payne";
 }
-// ---- Score entry: writes Scorecard cells through a PIN-protected Google Apps Script ----
+// ---- Score entry: writes Scorecard input cells through a Google Apps Script ----
 const API="https://script.google.com/macros/s/AKfycbzdMC3GP9OuP-ak35nn1p2scE-c_GXpNn0umvjfnRsm5GTlEP1I3F372jqXphYBcn7L/exec";
 const EVROW={outfit:9,tray:10,relay:12,pong:13},COLS="BCDE",HOLE={1:"Beer",2:"Fireball shot",3:"Cocktail",4:"Jäger bomb"};
 const OV={};let lastD=null,SV={};
