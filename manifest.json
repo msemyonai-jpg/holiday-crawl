@@ -1,0 +1,10 @@
+{
+  "name": "Holiday Team Bar Crawl",
+  "short_name": "Bar Crawl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E2E22",
+  "theme_color": "#D8343B",
+  "icons": [{ "src": "logos/valero.png", "sizes": "400x400", "type": "image/png", "purpose": "any" }]
+}

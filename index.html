@@ -2,8 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Holiday Team Bar Crawl</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="logos/valero.png">
+<link rel="icon" href="logos/valero.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bar Crawl">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#D8343B">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -16,7 +24,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 .wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,14px) 64px;position:relative;z-index:1}
-header{background:var(--red);padding:0 0 26px;position:relative;overflow:hidden}
+header{background:var(--red);padding:env(safe-area-inset-top) 0 26px;position:relative;overflow:hidden}
 .lights{display:block;width:100%;height:46px}
 header .in{max-width:760px;margin:0 auto;padding:6px max(4vw,14px) 0;position:relative;z-index:1}
 .logos{display:flex;align-items:center;gap:12px;margin:2px 0 10px}.logos img{width:64px;height:64px;border-radius:50%;border:3px solid #FFF6E6;object-fit:cover}.logos span{font-family:'Mountains of Christmas',serif;font-weight:700;font-size:36px;color:var(--gold)}
@@ -61,7 +69,7 @@ td.neg{color:#FF8A8F;font-weight:700}
 .sched li:first-child{border-top:0}
 .sched time{font-family:'Bebas Neue',sans-serif;font-size:26px;color:var(--gold);line-height:1.1}
 .sched b{display:block}.sched span{font-size:14px;color:var(--mute)}
-.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;margin:0 calc(-1*max(4vw,14px));padding-inline:max(4vw,14px);border-bottom:1px solid var(--line)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;padding:10px 0;padding-top:max(10px,env(safe-area-inset-top));margin:0 calc(-1*max(4vw,14px));padding-inline:max(4vw,14px);border-bottom:1px solid var(--line)}
 .nav a{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border-radius:20px;background:var(--card);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;border:1px solid var(--line)}
 .nav a:focus-visible{outline:2px solid var(--gold)}
 section{scroll-margin-top:70px}
