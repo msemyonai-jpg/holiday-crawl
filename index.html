@@ -107,6 +107,15 @@ table.kt{background:none;font-size:14px}.kt th,.kt td{padding:6px 3px;text-align
 .klock{background:none;border:0;color:var(--mute);text-decoration:underline;font:inherit;font-size:13px;cursor:pointer;padding:8px 0}
 @media(max-width:520px){.pr{grid-template-columns:minmax(0,1fr) 112px 56px 100px;gap:6px}}
 @media(max-width:520px){.oddsrow{grid-template-columns:minmax(0,1fr) 56px 80px}.oddsrow .fr{display:none}}
+.inst{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:20;max-width:520px;margin:0 auto;background:var(--ink);color:#0E2E22;border-radius:18px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.45);display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start}
+.inst[hidden]{display:none}
+.inst img{width:48px;height:48px;border-radius:12px}
+.inst b{display:block;font-size:16px}.inst p{margin:2px 0 0;font-size:14px;line-height:1.4}
+.inst .acts{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.inst button{min-height:40px;padding:0 16px;border-radius:20px;border:0;font:inherit;font-weight:800;font-size:14px;cursor:pointer}
+.inst .go{background:var(--red);color:#fff}.inst .no{background:transparent;color:#0E2E22;text-decoration:underline}
+.inst button:focus-visible{outline:2px solid #0E2E22;outline-offset:2px}
+body.has-inst .wrap{padding-bottom:190px}
 </style>
 </head>
 <body>
@@ -188,6 +197,11 @@ table.kt{background:none;font-size:14px}.kt th,.kt td{padding:6px 3px;text-align
 <p class="note">Places pay +3 / +2 / +1. Late: −1 per 5 min per person. Throwing up: −2. Tray race drink left: −2. Bar golf: birdie +1, bogey −1. Team 1 drops its lowest girl's drink count. Scores come from the shared scoresheet and refresh here every minute.</p>
 </section>
 </main>
+<div class="inst" id="inst" role="dialog" aria-label="Add to home screen" hidden>
+<img src="logos/valero.png" alt="">
+<div><b>Add Bar Crawl to your home screen</b><p id="instmsg"></p></div>
+<div class="acts"><button type="button" class="no" id="instno">Not now</button><button type="button" class="go" id="instgo" hidden>Install</button></div>
+</div>
 <script>
 {
 const BAKED=/*BAKED*/{"at":"","P":"","PAR":"","G1":"","G2":"","T1":"","T2":"","T3":"","T4":""}/*END*/;
@@ -348,7 +362,24 @@ if(!KEYS.every(k=>k in d))return;
 Object.assign(BAKED,d,{at:hasData(d)?paris():""});render();
 }catch(e){}
 }
-if(typeof window!=="undefined"&&typeof fetch==="function"){initKeeper();pull();setInterval(pull,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
+// "Add to home screen" prompt: phones only, not once installed, not after "Not now".
+function initInstall(){
+const box=$("inst"),msg=$("instmsg"),go=$("instgo");
+const standalone=window.navigator.standalone===true||(window.matchMedia&&matchMedia("(display-mode: standalone)").matches);
+let seen=false;try{seen=localStorage.getItem("crawlInstallSeen")==="1"}catch(e){}
+const ua=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1),android=/Android/.test(ua);
+if(standalone||seen||!(ios||android))return;
+const show=()=>{box.hidden=false;document.body.classList.add("has-inst")};
+const hide=()=>{box.hidden=true;document.body.classList.remove("has-inst");try{localStorage.setItem("crawlInstallSeen","1")}catch(e){}};
+$("instno").addEventListener("click",hide);
+if(ios){msg.innerHTML=/CriOS|FxiOS|EdgiOS/.test(ua)?"Tap the <b style=\"display:inline\">Share</b> button, then <b style=\"display:inline\">Add to Home Screen</b>. It opens like an app with live scores.":"In Safari, tap <b style=\"display:inline\">Share</b> (it's under the <b style=\"display:inline\">•••</b> button if you don't see it), then <b style=\"display:inline\">Add to Home Screen</b>. It opens like an app with live scores.";show();return}
+let ev=null;
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();ev=e;msg.textContent="One tap and it opens like an app with live scores.";go.hidden=false;show()});
+go.addEventListener("click",async()=>{if(!ev)return;ev.prompt();try{await ev.userChoice}catch(e){}ev=null;hide()});
+setTimeout(()=>{if(!ev){msg.innerHTML="Tap the <b style=\"display:inline\">⋮</b> menu, then <b style=\"display:inline\">Add to Home screen</b>. It opens like an app with live scores.";show()}},2500);
+window.addEventListener("appinstalled",hide);
+}
+if(typeof window!=="undefined"&&typeof fetch==="function"){initInstall();initKeeper();pull();setInterval(pull,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull()})}
 }
 </script>
 </body>
